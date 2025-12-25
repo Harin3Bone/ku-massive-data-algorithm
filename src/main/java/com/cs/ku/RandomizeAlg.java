@@ -24,10 +24,10 @@ public class RandomizeAlg {
 
         // 3. Simulate a fair coin toss and measure concentration
         double concentration = measureConcentration(n, repeat, empiricalProbability, epsilon);
-        log.info("A fair coin toss with n = {}, Concentration: {}", n, concentration);
+        log.info("A fair coin toss with n = {}, Probability: {}", n, concentration);
     }
 
-    private double measureConcentration(int n, int repeat, double empiricalProbability, double epsilon) {
+    private double measureConcentration(int n, int repeat, double empirical, double epsilon) {
         int count = 0;
 
         // 1. rub the simulation at repeat times
@@ -36,7 +36,7 @@ public class RandomizeAlg {
             double xN = simulateIndependentTrials(n);
 
             // 3. Check if |Xn - p| >= epsilon
-            if (Math.abs(xN - empiricalProbability) >= epsilon) {
+            if (Math.abs(xN - empirical) >= epsilon) {
                 count++;
             }
         }
