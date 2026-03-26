@@ -24,7 +24,7 @@ public class AMSEstimate {
 
         List<BigDecimal> samples = new ArrayList<>();
         while (samples.size() < numSamples) {
-            // 1. Select data from input stream uniformly at random
+            // 1. Choose data from input stream uniformly at random
             int randomIndex = random.nextInt(n);
 
             // 2. Count frequency of the sampled item from that point forward

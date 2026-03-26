@@ -14,7 +14,7 @@ public class AMSExact {
             frequencyMap.put(input, frequencyMap.getOrDefault(input, 0) + 1);
         }
 
-        // 2. Sum of squares: F2 = Sum(f_i^2)
+        // 2. Calculate F2: Sum(fi^2)
         BigDecimal f2 = BigDecimal.ZERO;
         for (var freq : frequencyMap.values()) {
             var bigFrequency = BigDecimal.valueOf(freq);
