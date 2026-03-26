@@ -12,15 +12,18 @@ import java.util.Random;
 class AMSTest {
 
     private static final long RANDOM_SEED = 12345L;
-    private static final int DATASET_SIZE = 9_000_000;
-    private static final int NUM_SAMPLE = 100;
+    private static final int DATASET_SIZE = 10_000_000;
+    private static final int NUM_SAMPLE = 1000;
 
     private static final DecimalFormat formatter = new DecimalFormat();
 
     @Test
     void runAMSEstimate() {
+        System.out.println("=== AMS Algorithm ===");
+
         // 1. Generate Dataset
         var dataSet = generateDataset();
+        System.out.println("Number of samples: " + NUM_SAMPLE);
 
         // 2. Initialize class
         var ams = new AMSEstimate(RANDOM_SEED);
@@ -32,6 +35,8 @@ class AMSTest {
 
     @Test
     void runAMSExact() {
+        System.out.println("=== Deterministic Solution ===");
+
         // 1. Generate Dataset
         var dataSet = generateDataset();
 
@@ -51,6 +56,7 @@ class AMSTest {
             dataset.add(String.valueOf(randomChar));
         }
 
+        System.out.println("Generated dataset with size: " + dataset.size());
         return dataset;
     }
 
