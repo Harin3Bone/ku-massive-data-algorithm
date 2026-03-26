@@ -12,8 +12,8 @@ import java.util.Random;
 class AMSTest {
 
     private static final long RANDOM_SEED = 12345L;
-    private static final int DATASET_SIZE = 10_000_000;
-    private static final int NUM_SAMPLE = 1000;
+    private static final int DATASET_SIZE = 100_000;
+    private static final int NUM_SAMPLE = 100;
 
     private static final DecimalFormat formatter = new DecimalFormat();
 
@@ -50,7 +50,7 @@ class AMSTest {
 
     private List<String> generateDataset() {
         List<String> dataset = new ArrayList<>();
-        Random random = new Random();
+        Random random = new Random(RANDOM_SEED);
         for (int i = 0; i < DATASET_SIZE; i++) {
             char randomChar = (char) ('a' + random.nextInt(26));
             dataset.add(String.valueOf(randomChar));

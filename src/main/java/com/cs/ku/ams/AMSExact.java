@@ -13,14 +13,12 @@ public class AMSExact {
             frequencyMap.merge(input, 1, Integer::sum);
         }
 
-        // 2. Calculate F2: Sum(fi^2) — accumulated as long, no BigDecimal overhead in loop
-        // Max value: if all 1M elements are same → 1M^2 = 10^12, fits in long (max ~9.2*10^18)
+        // 2. Calculate F2: Sum(fi^2)
         long f2 = 0L;
         for (int freq : frequencyMap.values()) {
             f2 += (long) Math.pow(freq, 2);
         }
 
-        // BigDecimal created only once at the end
         return f2;
     }
 
